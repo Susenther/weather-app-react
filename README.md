@@ -1,16 +1,34 @@
-# React + Vite
+Weather App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple weather app that lets you search for a city and check its current weather along with the next five days' forecast.
 
-Currently, two official plugins are available:
+I built this project to practise working with APIs, handling asynchronous requests, and building a UI that updates based on the data received.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+What it does
 
-## React Compiler
+Search for a city and view its current weather.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Display temperature,weather conditions and wind speed.
 
-## Expanding the ESLint configuration
+Show a five-day weather forecast.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Keep track of the last five searched cities.
+
+Click a recent search to check that city's weather again.
+
+Display loading and error messages when needed.
+
+Save recent searches in the browser using localStorage.
+
+
+Built with
+
+React
+
+JavaScript
+
+CSS
+
+Vite
+
+Open-Meteo API
