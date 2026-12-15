@@ -1,3 +1,4 @@
+
 import './App.css';
 import ForecastCard from './components/ForecastCard';
 import { getCoordinates, getWeather } from './services/weatherApi';
@@ -131,7 +132,8 @@ function App() {
                 <p className="condition">
                   {getWeatherCondition(
                     weather.current.weather_code
-                  )}
+                  ).label}
+                  {getWeatherCondition(weather.current.weather_code).icon}
                 </p>
               </div>
 
@@ -161,9 +163,10 @@ function App() {
                   <ForecastCard
                     key={date}
                     day={date}
-                    condition={getWeatherCondition(
+                    label={getWeatherCondition(
                       weather.daily.weather_code[index]
-                    )}
+                    ).label}
+                    icon={getWeatherCondition(weather.daily.weather_code[index]).icon}
                     temperature={`${weather.daily.temperature_2m_max[index]}° / ${weather.daily.temperature_2m_min[index]}°`}
                   />
                 ))}
