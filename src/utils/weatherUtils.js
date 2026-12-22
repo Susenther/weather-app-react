@@ -34,3 +34,12 @@ const weatherConditions = {
 export function getWeatherCondition(code) {
     return weatherConditions[code] ||{ label:"unkown",icon:"?"};
 } 
+
+export function formatValue(value,key,units){
+    const unit = units[key];
+    if(unit != ""){
+        return `${value} ${unit}`;
+    }else{
+        return value;
+    }
+}

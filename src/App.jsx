@@ -1,8 +1,7 @@
-
 import './App.css';
 import ForecastCard from './components/ForecastCard';
 import { getCoordinates, getWeather } from './services/weatherApi';
-import { getWeatherCondition } from './utils/weatherUtils';
+import { formatValue, getWeatherCondition } from './utils/weatherUtils';
 import { useState, useEffect } from 'react';
 
 function App() {
@@ -138,16 +137,14 @@ function App() {
               </div>
 
               <div className="temperature">
-                {weather.current.temperature_2m}
-                {weather.current_units.temperature_2m}
+                  {formatValue(weather.current.temperature_2m,"temperature_2m",weather.current_units)}
               </div>
 
               <div className="weather-details">
                 <p>Wind Speed</p>
 
                 <h3>
-                  {weather.current.wind_speed_10m}{' '}
-                  {weather.current_units.wind_speed_10m}
+                   {formatValue(weather.current.wind_speed_10m,"wind_speed_10m",weather.current_units)}
                 </h3>
               </div>
 
@@ -183,4 +180,4 @@ function App() {
   );
 }
 
-export default App;
+export default App; 
