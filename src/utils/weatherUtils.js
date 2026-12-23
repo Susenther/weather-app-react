@@ -36,7 +36,7 @@ export function getWeatherCondition(code) {
 } 
 
 export function formatValue(value,key,units){
-    const unit = units[key];
+    const unit = units[key]?? "";
     if(unit != ""){
         return `${value} ${unit}`;
     }else{

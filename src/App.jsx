@@ -164,10 +164,9 @@ function App() {
                       weather.daily.weather_code[index]
                     ).label}
                     icon={getWeatherCondition(weather.daily.weather_code[index]).icon}
-                    temperature={`${weather.daily.temperature_2m_max[index]}° / ${weather.daily.temperature_2m_min[index]}°`}
+                    temperature={`${formatValue(weather.daily.temperature_2m_max[index],"temperature_2m_max",weather.daily_units)} / ${formatValue(weather.daily.temperature_2m_min[index],"temperature_2m_min",weather.daily_units)}`}
                   />
                 ))}
-
               </div>
 
             </section>
