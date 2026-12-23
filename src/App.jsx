@@ -1,7 +1,7 @@
 import './App.css';
 import ForecastCard from './components/ForecastCard';
 import { getCoordinates, getWeather } from './services/weatherApi';
-import { formatValue, getWeatherCondition } from './utils/weatherUtils';
+import { formatValue, getWeatherCondition,toDays} from './utils/weatherUtils';
 import { useState, useEffect } from 'react';
 
 function App() {
@@ -60,6 +60,8 @@ function App() {
       setLoading(false);
     }
   }
+
+  const forecastDays = weather ? toDays(weather.daily): [];
 
   return (
     <div className="dashboard">
@@ -150,26 +152,25 @@ function App() {
 
             </section>
 
-            <section className="forecast-section">
+         <section className="forecast-section">
 
-              <h2>5-Day Forecast</h2>
+  <h2>5-Day Forecast</h2>
 
-              <div className="forecast-list">
+  <div className="forecast-list">
 
-                {weather.daily.time.map((date, index) => (
-                  <ForecastCard
-                    key={date}
-                    day={date}
-                    label={getWeatherCondition(
-                      weather.daily.weather_code[index]
-                    ).label}
-                    icon={getWeatherCondition(weather.daily.weather_code[index]).icon}
-                    temperature={`${formatValue(weather.daily.temperature_2m_max[index],"temperature_2m_max",weather.daily_units)} / ${formatValue(weather.daily.temperature_2m_min[index],"temperature_2m_min",weather.daily_units)}`}
-                  />
-                ))}
-              </div>
+    {forecastDays.map((day) => (
+      <ForecastCard
+        key={day.date}
+        day={day.date}
+        label={getWeatherCondition(day.code).label}
+        icon={getWeatherCondition(day.code).icon}
+        temperature={`${formatValue(day.max, "temperature_2m_max", weather.daily_units)} / ${formatValue(day.min, "temperature_2m_min", weather.daily_units)}`}
+      />
+    ))}
 
-            </section>
+  </div>
+
+</section>
 
           </div>
         )}

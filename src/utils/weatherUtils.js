@@ -43,3 +43,19 @@ export function formatValue(value,key,units){
         return value;
     }
 }
+
+export function toDays(daily){
+    return daily.time.map((date,index) => {
+        const max = daily.temperature_2m_max[index];
+        const min = daily.temperature_2m_min[index];
+        const code = daily.weather_code[index];
+
+        const day = {
+            date,
+            max,
+            min,
+            code
+        }
+        return day;
+    })
+}   
