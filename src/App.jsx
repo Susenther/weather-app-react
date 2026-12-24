@@ -1,7 +1,7 @@
 import './App.css';
 import ForecastCard from './components/ForecastCard';
 import { getCoordinates, getWeather } from './services/weatherApi';
-import { formatValue, getWeatherCondition,toDays} from './utils/weatherUtils';
+import { formatValue, getWeatherCondition,toDays,toHours,groupHours} from './utils/weatherUtils';
 import { useState, useEffect } from 'react';
 
 function App() {
@@ -9,6 +9,7 @@ function App() {
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [selectedDate, setSelectedDate] = useState(null);  
 
   const [recentSearches, setRecentSearches] = useState(() => {
     return JSON.parse(localStorage.getItem('recentSearches')) || [];
@@ -28,6 +29,7 @@ function App() {
     }
 
     setWeather(null);
+    setSelectedDate(null);
 
     try {
       setLoading(true);
@@ -62,6 +64,9 @@ function App() {
   }
 
   const forecastDays = weather ? toDays(weather.daily): [];
+
+  const hours =  weather ? toHours(weather.hourly) : [];
+  const byDate = groupHours(hours);  
 
   return (
     <div className="dashboard">
@@ -165,13 +170,28 @@ function App() {
         label={getWeatherCondition(day.code).label}
         icon={getWeatherCondition(day.code).icon}
         temperature={`${formatValue(day.max, "temperature_2m_max", weather.daily_units)} / ${formatValue(day.min, "temperature_2m_min", weather.daily_units)}`}
+        onClick ={() => setSelectedDate(day.date)}  
       />
     ))}
 
   </div>
 
 </section>
+        {selectedDate && (
+       <section className="hourly-section">
+        <h2>hourly Forecast</h2>
+        {selectedDate && <p className="selected date">{selectedDate}</p>}
 
+        <div className="hourly-list">
+        {byDate[selectedDate]?.map((hour => (
+          <div className="hourly-card" key = {hour.time}>
+             <p className="hourly-time">{hour.time.split("T")[1]}</p>
+             <h3 className="hourly-temp">{formatValue(hour.temp,"temperature_2m",weather.hourly_units)}</h3>
+          </div>
+        )))}
+        </div>
+        </section>
+        )}
           </div>
         )}
 

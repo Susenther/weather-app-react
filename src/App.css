@@ -240,3 +240,54 @@
   margin-top: 10px;
   font-size: 14px;
 }
+
+.hourly-section {
+  margin-top: 28px;
+  width: 100%;
+}
+
+.hourly-section h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.selected-date {
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.hourly-list {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 12px 2px 18px;
+  scrollbar-width: thin;
+}
+
+.hourly-card {
+  min-width: 105px;
+  padding: 18px 14px;
+  background: #111;
+  border: 1px solid #292929;
+  border-radius: 14px;
+  text-align: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.hourly-card:hover {
+  transform: translateY(-4px);
+  border-color: #777;
+}
+
+.hourly-time {
+  color: #999;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.hourly-temp {
+  font-size: 20px;
+  font-weight: 600;
+}
