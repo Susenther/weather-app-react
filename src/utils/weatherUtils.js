@@ -58,4 +58,18 @@ export function toDays(daily){
         }
         return day;
     })
-}   
+} 
+
+export function toHours(hourly){
+     return hourly.time.map((time,index ) => {
+            const temp = hourly.temperature_2m[index];
+            const code = hourly.weather_code[index];
+
+            const hour = {
+                time,
+                temp,
+                code
+            };
+            return hour;
+     })
+}
