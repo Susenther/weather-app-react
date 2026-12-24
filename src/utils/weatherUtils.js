@@ -73,3 +73,17 @@ export function toHours(hourly){
             return hour;
      })
 }
+
+export function groupHours(hours){
+      return hours.reduce((grouped,hour) => {
+        const date = hour.time.split("T")[0];
+
+        if(!grouped[date]){
+            grouped[date] = [];
+        }
+
+        grouped[date].push(hour);
+
+        return grouped;
+      },{});
+}
